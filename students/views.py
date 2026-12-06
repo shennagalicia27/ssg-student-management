@@ -3,13 +3,35 @@ from functools import reduce
 from operator import or_
 
 from django.contrib import messages
-from django.db.models import Count, Q
+from django.contrib.auth import login, logout
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import AuthenticationForm
+from django.db.models import Q
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.html import format_html
 
 from .forms import StudentForm
 from .models import Student
+
+
+def login_view(request):
+    if request.user.is_authenticated:
+        return redirect('student_list')
+    form = AuthenticationForm(request, data=request.POST or None)
+    if request.method == 'POST' and form.is_valid():
+        login(request, form.get_user())
+        next_url = request.POST.get('next') or request.GET.get('next')
+        return redirect(next_url if next_url and next_url.startswith('/') and not next_url.startswith('//') else 'student_list')
+    return render(request, 'registration/login.html', {'form': form})
+
+
+@login_required
+def logout_view(request):
+    if request.method == 'POST':
+        logout(request)
+        return redirect('login')
+    return redirect('student_list')
 
 
 def filtered_students(request):
@@ -28,6 +50,7 @@ def filtered_students(request):
     return students.order_by('last_name', 'first_name', 'student_id')
 
 
+@login_required
 def student_list(request):
     search_query = request.GET.get('search', '').strip()
     course_filter = request.GET.get('course', '').strip()
@@ -49,6 +72,7 @@ def student_list(request):
     })
 
 
+@login_required
 def student_export(request):
     """Download the currently filtered student directory as a CSV file."""
     response = HttpResponse(content_type='text/csv; charset=utf-8')
@@ -65,6 +89,7 @@ def student_export(request):
     return response
 
 
+@login_required
 def student_create(request):
     form = StudentForm(request.POST or None)
     if request.method == 'POST' and form.is_valid():
@@ -74,6 +99,7 @@ def student_create(request):
     return render(request, 'students/student_form.html', {'form': form, 'title': 'Add student', 'student': None})
 
 
+@login_required
 def student_update(request, pk):
     student = get_object_or_404(Student, pk=pk)
     form = StudentForm(request.POST or None, instance=student)
@@ -84,6 +110,7 @@ def student_update(request, pk):
     return render(request, 'students/student_form.html', {'form': form, 'title': 'Edit student', 'student': student})
 
 
+@login_required
 def student_delete(request, pk):
     student = get_object_or_404(Student, pk=pk)
     if request.method == 'POST':

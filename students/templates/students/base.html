@@ -25,17 +25,22 @@
 <body>
 <nav class="topbar">
     <div class="topbar-inner">
-        <a href="{% url 'student_list' %}" class="brand">
+        <a href="{% if user.is_authenticated %}{% url 'student_list' %}{% else %}{% url 'login' %}{% endif %}" class="brand">
             <span class="brand-mark">SSG</span>
             <span><span class="brand-name d-block">Student Management</span><span class="brand-caption">Campus directory</span></span>
         </a>
-        <a href="{% url 'student_list' %}" class="topbar-link">Student records <span aria-hidden="true">↗</span></a>
+        {% if user.is_authenticated %}
+        <div class="d-flex align-items-center gap-2">
+            <span class="topbar-link d-none d-sm-inline">{{ user.get_username }}</span>
+            <form method="post" action="{% url 'logout' %}" class="m-0">{% csrf_token %}<button type="submit" class="topbar-link border-0 bg-transparent">Log out</button></form>
+        </div>
+        {% endif %}
     </div>
 </nav>
 <main class="page-shell">
     {% if messages %}<div class="mb-4">{% for message in messages %}<div class="alert alert-success alert-dismissible fade show mb-2" role="status">{{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>{% endfor %}</div>{% endif %}
     {% block content %}{% endblock %}
-    <div class="footer">SSG Student Management <span class="mx-1">·</span> Student records made simple</div>
+    <div class="footer">SSG Student Management <span class="mx-1">&middot;</span> Student records made simple</div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 {% block scripts %}{% endblock %}
