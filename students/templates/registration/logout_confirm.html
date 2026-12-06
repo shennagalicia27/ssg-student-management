@@ -1,0 +1,21 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Confirm sign out | SSG Student Management{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-3 py-md-5">
+    <div class="col-sm-10 col-md-7 col-lg-5">
+        <section class="panel text-center p-4 p-md-5">
+            <div class="confirm-icon" aria-hidden="true">?</div>
+            <div class="eyebrow">Session</div>
+            <h1 class="h3 fw-bold mt-2 mb-2">Sign out?</h1>
+            <p class="page-subtitle mb-4">You are signed in as <strong>{{ user.get_username }}</strong>. Do you want to end this session?</p>
+            <form method="post" action="{% url 'logout' %}" class="d-flex justify-content-center gap-2">
+                {% csrf_token %}
+                <a href="{% url 'student_list' %}" class="btn btn-light">Stay signed in</a>
+                <button type="submit" class="btn btn-danger">Yes, sign out</button>
+            </form>
+        </section>
+    </div>
+</div>
+{% endblock %}

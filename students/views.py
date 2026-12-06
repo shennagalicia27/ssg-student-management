@@ -31,7 +31,7 @@ def logout_view(request):
     if request.method == 'POST':
         logout(request)
         return redirect('login')
-    return redirect('student_list')
+    return render(request, 'registration/logout_confirm.html')
 
 
 def filtered_students(request):
