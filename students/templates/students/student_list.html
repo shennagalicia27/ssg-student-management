@@ -4,19 +4,19 @@
 
 {% block content %}
 <div class="d-flex justify-content-between align-items-center page-head mb-4">
-    <div><div class="eyebrow">Student records</div><h1 class="page-title">Student directory</h1><p class="page-subtitle">Find, organize, and maintain your campus records.</p></div>
+    <div><div class="eyebrow">Campus overview / Student records</div><h1 class="page-title">Student directory</h1><p class="page-subtitle">Find, organize, and maintain your campus records.</p></div>
     <a href="{% url 'student_create' %}" class="btn btn-primary"><span class="me-1" aria-hidden="true">+</span> Add student</a>
 </div>
 
 <div class="row g-3 mb-4">
-    <div class="col-sm-6 col-lg-4"><div class="stat-card d-flex align-items-center justify-content-between"><div><div class="stat-label">Total students</div><div class="stat-value">{{ total_students }}</div></div><div class="stat-icon" aria-hidden="true">S</div></div></div>
-    <div class="col-sm-6 col-lg-4"><div class="stat-card d-flex align-items-center justify-content-between"><div><div class="stat-label">Courses represented</div><div class="stat-value">{{ course_count }}</div></div><div class="stat-icon" aria-hidden="true">C</div></div></div>
+    <div class="col-sm-6 col-lg-4"><div class="stat-card d-flex align-items-center justify-content-between"><div><div class="stat-label">Total students</div><div class="stat-value">{{ total_students }}</div><div class="small text-secondary mt-1">Across all year levels</div></div><div class="stat-icon" aria-hidden="true">01</div></div></div>
+    <div class="col-sm-6 col-lg-4"><div class="stat-card d-flex align-items-center justify-content-between"><div><div class="stat-label">Courses represented</div><div class="stat-value">{{ course_count }}</div><div class="small text-secondary mt-1">Unique programs</div></div><div class="stat-icon" aria-hidden="true">02</div></div></div>
     <div class="col-lg-4 d-none d-lg-block"><div class="stat-card d-flex align-items-center justify-content-between"><div><div class="stat-label">Showing records</div><div class="stat-value">{{ filtered_count }} <span class="fs-6 fw-semibold text-secondary">/ {{ total_students }}</span></div></div><div class="stat-icon" aria-hidden="true">#</div></div></div>
 </div>
 
 <form method="get" class="panel filter-panel mb-4" role="search">
     <div class="row g-3 align-items-end">
-        <div class="col-lg-6"><label for="student-search" class="form-label">Search students</label><div class="input-group"><span class="input-group-text" aria-hidden="true">Search</span><input id="student-search" class="form-control" type="search" name="search" value="{{ search_query }}" placeholder="Name, student ID, email, or course"></div></div>
+        <div class="col-lg-6"><label for="student-search" class="form-label">Search students</label><div class="input-group"><span class="input-group-text" aria-hidden="true">Search</span><input id="student-search" class="form-control" type="search" name="search" value="{{ search_query }}" placeholder="Name, student ID, email, or course" aria-label="Search by student name, ID, email, or course"></div></div>
         <div class="col-sm-6 col-lg-2"><label for="course-filter" class="form-label">Course</label><select id="course-filter" class="form-select" name="course"><option value="">All courses</option>{% for course in courses %}<option value="{{ course }}" {% if course_filter == course %}selected{% endif %}>{{ course }}</option>{% endfor %}</select></div>
         <div class="col-sm-6 col-lg-2"><label for="year-filter" class="form-label">Year level</label><select id="year-filter" class="form-select" name="year"><option value="">All years</option>{% for value,label in year_choices %}<option value="{{ value }}" {% if year_filter == value|stringformat:'s' %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
         <div class="col-6 col-lg-1 d-grid"><button class="btn btn-primary" type="submit">Filter</button></div>
@@ -25,7 +25,7 @@
 </form>
 
 <section class="panel table-panel" aria-label="Student records">
-    <div class="table-toolbar"><div><div class="table-title">All students</div><div class="table-meta">{{ filtered_count }} record{{ filtered_count|pluralize }} found</div></div><a class="btn btn-light btn-sm" href="{% url 'student_export' %}?search={{ search_query|urlencode }}&amp;course={{ course_filter|urlencode }}&amp;year={{ year_filter|urlencode }}">↓ Export CSV</a></div>
+    <div class="table-toolbar"><div><div class="table-title">All students</div><div class="table-meta">{{ filtered_count }} record{{ filtered_count|pluralize }} found</div></div><a class="btn btn-light btn-sm" href="{% url 'student_export' %}?search={{ search_query|urlencode }}&amp;course={{ course_filter|urlencode }}&amp;year={{ year_filter|urlencode }}">Download CSV</a></div>
     <div class="table-responsive">
         <table class="table">
             <thead><tr><th scope="col">Student</th><th scope="col">Student ID</th><th scope="col">Course</th><th scope="col">Year level</th><th scope="col" class="text-end">Actions</th></tr></thead>

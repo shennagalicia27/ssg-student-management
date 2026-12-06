@@ -5,13 +5,13 @@
 {% block content %}
 <div class="mb-4"><a href="{% url 'student_list' %}" class="action-link ps-0">&larr; Back to directory</a></div>
 <div class="row justify-content-center"><div class="col-md-7 col-lg-6">
-    <section class="panel text-center p-4 p-md-5">
+    <section class="panel confirm-panel text-center p-4 p-md-5">
         <div class="confirm-icon" aria-hidden="true">!</div>
-        <div class="eyebrow" style="color:#b83c3c">Delete record</div>
+        <div class="eyebrow" style="color:#b83c3c">Student records / Delete</div>
         <h1 class="h3 fw-bold mt-2 mb-2">Delete this student?</h1>
-        <p class="page-subtitle mb-4">This action permanently removes the record from the directory.</p>
-        <div class="text-start rounded-3 p-3 mb-4" style="background:#f7f9fc;border:1px solid #e7edf4"><div class="student-name">{{ student.get_full_name }}</div><div class="student-email mt-1">{{ student.student_id }} &middot; {{ student.email }}</div><div class="student-email mt-1">{{ student.course }} &middot; {{ student.get_year_level_display }}</div></div>
-        <form method="post" class="d-flex justify-content-center gap-2">{% csrf_token %}<a href="{% url 'student_list' %}" class="btn btn-light">Keep student</a><button type="submit" class="btn btn-danger">Delete student</button></form>
+        <p class="page-subtitle mb-4">This permanently removes the student from your directory. You cannot undo this action.</p>
+        <div class="confirm-record mb-4"><div class="student-name">{{ student.get_full_name }}</div><div class="student-email mt-1">{{ student.student_id }} &middot; {{ student.email }}</div><div class="student-email mt-1">{{ student.course }} &middot; {{ student.get_year_level_display }}</div></div>
+        <form method="post" class="d-flex gap-2 confirm-actions">{% csrf_token %}<a href="{% url 'student_list' %}" class="btn btn-light">Keep student</a><button type="submit" class="btn btn-danger">Delete student</button></form>
     </section>
 </div></div>
 {% endblock %}
