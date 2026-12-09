@@ -1,6 +1,6 @@
 
 from django import forms
-from .models import Student
+from .models import Student, Teacher
 
 
 class StudentForm(forms.ModelForm):
@@ -56,3 +56,21 @@ class StudentForm(forms.ModelForm):
             )
 
         return year_level
+
+
+class TeacherForm(forms.ModelForm):
+    class Meta:
+        model = Teacher
+        fields = ['teacher_id', 'first_name', 'last_name', 'email', 'department']
+        widgets = {
+            'teacher_id': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter Teacher ID'}),
+            'first_name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter First Name'}),
+            'last_name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter Last Name'}),
+            'email': forms.EmailInput(attrs={'class': 'form-control', 'placeholder': 'Enter Email Address'}),
+            'department': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter Department'}),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.required = True

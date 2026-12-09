@@ -30,6 +30,8 @@
         </a>
         {% if user.is_authenticated %}
         <div class="d-flex align-items-center gap-2">
+            <a href="{% url 'student_list' %}" class="topbar-link">Students</a>
+            <a href="{% url 'teacher_list' %}" class="topbar-link">Teachers</a>
             <span class="topbar-link d-none d-sm-inline">{{ user.get_username }}</span>
             <a href="{% url 'logout' %}" class="topbar-link">Log out</a>
         </div>

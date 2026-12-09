@@ -1,0 +1,13 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Delete teacher | SSG Student Management{% endblock %}
+
+{% block content %}
+<div class="mb-4"><a href="{% url 'teacher_list' %}" class="action-link ps-0">&larr; Back to teacher directory</a></div>
+<div class="row justify-content-center"><div class="col-md-7 col-lg-6"><section class="panel confirm-panel text-center p-4 p-md-5">
+    <div class="confirm-icon" aria-hidden="true">!</div><div class="eyebrow" style="color:#b83c3c">Teacher records / Delete</div>
+    <h1 class="h3 fw-bold mt-2 mb-2">Delete this teacher?</h1><p class="page-subtitle mb-4">This permanently removes the teacher from your directory. You cannot undo this action.</p>
+    <div class="confirm-record mb-4"><div class="student-name">{{ teacher.get_full_name }}</div><div class="student-email mt-1">{{ teacher.teacher_id }} &middot; {{ teacher.email }}</div><div class="student-email mt-1">{{ teacher.department }}</div></div>
+    <form method="post" class="d-flex gap-2 confirm-actions">{% csrf_token %}<a href="{% url 'teacher_list' %}" class="btn btn-light">Keep teacher</a><button type="submit" class="btn btn-danger">Delete teacher</button></form>
+</section></div></div>
+{% endblock %}

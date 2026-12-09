@@ -11,8 +11,8 @@ from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.html import format_html
 
-from .forms import StudentForm
-from .models import Student
+from .forms import StudentForm, TeacherForm
+from .models import Student, Teacher
 
 
 def login_view(request):
@@ -119,3 +119,57 @@ def student_delete(request, pk):
         messages.success(request, format_html('Student <strong>{}</strong> was deleted.', name))
         return redirect('student_list')
     return render(request, 'students/student_confirm_delete.html', {'student': student})
+
+
+@login_required
+def teacher_list(request):
+    search_query = request.GET.get('search', '').strip()
+    teachers = Teacher.objects.all()
+    if search_query:
+        teachers = teachers.filter(
+            Q(teacher_id__icontains=search_query) |
+            Q(first_name__icontains=search_query) |
+            Q(last_name__icontains=search_query) |
+            Q(email__icontains=search_query) |
+            Q(department__icontains=search_query)
+        )
+    teachers = teachers.order_by('last_name', 'first_name', 'teacher_id')
+    return render(request, 'students/teacher_list.html', {
+        'teachers': teachers,
+        'search_query': search_query,
+        'total_teachers': Teacher.objects.count(),
+        'filtered_count': teachers.count(),
+        'department_count': Teacher.objects.values('department').distinct().count(),
+    })
+
+
+@login_required
+def teacher_create(request):
+    form = TeacherForm(request.POST or None)
+    if request.method == 'POST' and form.is_valid():
+        teacher = form.save()
+        messages.success(request, format_html('Teacher <strong>{}</strong> was added.', teacher.get_full_name()))
+        return redirect('teacher_list')
+    return render(request, 'students/teacher_form.html', {'form': form, 'title': 'Add teacher', 'teacher': None})
+
+
+@login_required
+def teacher_update(request, pk):
+    teacher = get_object_or_404(Teacher, pk=pk)
+    form = TeacherForm(request.POST or None, instance=teacher)
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        messages.success(request, format_html('Changes to <strong>{}</strong> were saved.', teacher.get_full_name()))
+        return redirect('teacher_list')
+    return render(request, 'students/teacher_form.html', {'form': form, 'title': 'Edit teacher', 'teacher': teacher})
+
+
+@login_required
+def teacher_delete(request, pk):
+    teacher = get_object_or_404(Teacher, pk=pk)
+    if request.method == 'POST':
+        name = teacher.get_full_name()
+        teacher.delete()
+        messages.success(request, format_html('Teacher <strong>{}</strong> was deleted.', name))
+        return redirect('teacher_list')
+    return render(request, 'students/teacher_confirm_delete.html', {'teacher': teacher})
